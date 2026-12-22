@@ -2,14 +2,16 @@
 package Extinction.round;
 
 import Extinction.matches.MatchMode;
-
+import Extinction.planets.ExtinctionPlanet;
 import arc.struct.ObjectMap;
 import arc.util.Log;
 import mindustry.Vars;
 import mindustry.content.Blocks;
+import mindustry.content.Planets;
 import mindustry.content.UnitTypes;
 import mindustry.entities.bullet.BulletType;
 import mindustry.game.Team;
+import mindustry.type.Planet;
 import mindustry.type.UnitType;
 import mindustry.type.Weapon;
 import mindustry.world.Block;
@@ -49,6 +51,9 @@ public final class Rules {
     }
 
     private static void applyStateRules() {
+        // apply default planet rules
+        ExtinctionPlanet.planet.getPlanet().applyRules(Vars.state.rules);
+
         // -Dgod-mode=true gives every team cheats and infinite resources, for development.
         boolean isGodMode = System.getProperty("god-mode", "false").equals("true");
         if (isGodMode) Log.info("God Mode enabled");
