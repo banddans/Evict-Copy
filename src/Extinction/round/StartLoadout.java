@@ -4,14 +4,12 @@ package Extinction.round;
 import arc.struct.Seq;
 import arc.util.Log;
 import mindustry.Vars;
-import mindustry.content.Items;
 import mindustry.game.Schematic;
 import mindustry.game.Schematic.Stile;
 import mindustry.game.Schematics;
 import mindustry.game.Team;
 import mindustry.world.Tile;
 import mindustry.world.blocks.storage.CoreBlock.CoreBuild;
-import Extinction.planets.PlanetConfig;
 import Extinction.round.CoreCapture.CoreMarkerFloor;
 
 // The schematic is embedded as Base64, so the plugin stays one jar. It is 15x15 with one Nucleus in its

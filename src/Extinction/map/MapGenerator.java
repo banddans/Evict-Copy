@@ -3,7 +3,6 @@ package Extinction.map;
 
 import Extinction.map.Layout.Cell;
 import Extinction.map.Layout.Point;
-import Extinction.planets.PlanetConfig;
 import Extinction.round.CoreCapture.CoreMarkerFloor;
 import Extinction.round.Teams;
 import Extinction.round.Hexes.HexSlot;

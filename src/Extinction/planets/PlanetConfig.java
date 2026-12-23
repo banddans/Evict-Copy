@@ -1,6 +1,5 @@
 package Extinction.planets;
 
-import arc.util.Log;
 import mindustry.type.Planet;
 import mindustry.world.Block;
 import mindustry.world.blocks.storage.CoreBlock.CoreBuild;
