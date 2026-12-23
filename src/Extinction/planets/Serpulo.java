@@ -1,5 +1,10 @@
 package Extinction.planets;
 
+import Extinction.map.Ores;
+import Extinction.map.Resources.GenerationContext;
+import Extinction.map.Resources.NoisePreset;
+import Extinction.Config;
+import Extinction.map.Liquids;
 import mindustry.content.Blocks;
 import mindustry.content.Items;
 import mindustry.content.Planets;
@@ -25,6 +30,21 @@ public final class Serpulo extends PlanetConfig {
 
     @Override public Block getFloor() { return Blocks.darksand; }
     @Override public Block getWall() { return Blocks.dirtWall; }
+    @Override public void generateResources(GenerationContext context) {
+        Liquids.generateWaterPatches(
+                context,
+                Config.waterSettings
+        );
+        Liquids.generateTarPatches(context);
+        Ores.generateOres(context, new NoisePreset[]{
+            Ores.orePreset(Blocks.oreCopper, 101, 29.94f, 0.82f, 3.10f, 0.13f, 125.0f),
+            Ores.orePreset(Blocks.oreLead, 211, 27.44f, 0.83f, 3.10f, 0.16f, 120.0f),
+            Ores.orePreset(Blocks.oreCoal, 307, 24.95f, 0.83f, 1.71f, 0.20f, 110.0f),
+            Ores.orePreset(Blocks.oreTitanium, 401, 27.44f, 0.86f, 1.98f, 0.12f, 105.0f),
+            Ores.orePreset(Blocks.oreThorium, 503, 29.94f, 0.88f, 2.20f, 0.14f, 105.0f),
+            Ores.orePreset(Blocks.oreScrap, 353, 24.95f, 0.83f, 2.34f, 0.17f, 110.0f)
+        });
+    }
 
     @Override public Planet getPlanet() { return Planets.serpulo; }
 

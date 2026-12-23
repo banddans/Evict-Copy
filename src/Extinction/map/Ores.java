@@ -4,6 +4,7 @@ package Extinction.map;
 import Extinction.Config;
 import Extinction.map.Resources.Candidate;
 import Extinction.map.Resources.CorrectionCounter;
+import Extinction.map.Resources.GenerationContext;
 import Extinction.map.Resources.HexCenter;
 import Extinction.map.Resources.NoisePreset;
 import Extinction.map.Resources.TilePoint;
@@ -20,7 +21,7 @@ import java.util.PriorityQueue;
 import java.util.Random;
 import java.util.Set;
 
-final class Ores {
+public final class Ores {
 
     // ---------------------------------------------------------------------
     // Placement masks
@@ -43,48 +44,22 @@ final class Ores {
     // Global warped-noise presets
     // ---------------------------------------------------------------------
 
-    /**
-     * Ore settings are loaded from persistent server configuration.
-     * Tilt, coordinate warp and richness modifiers stay disabled for the
-     * editor-style comparison workflow. Water and tar presets remain fixed.
-     */
-    static NoisePreset[] createOrePresets() {
-        Config.OreSettings copper =
-                Config.ore(Config.OreKind.COPPER);
-        Config.OreSettings lead =
-                Config.ore(Config.OreKind.LEAD);
-        Config.OreSettings coal =
-                Config.ore(Config.OreKind.COAL);
-        Config.OreSettings titanium =
-                Config.ore(Config.OreKind.TITANIUM);
-        Config.OreSettings thorium =
-                Config.ore(Config.OreKind.THORIUM);
-        Config.OreSettings scrap =
-                Config.ore(Config.OreKind.SCRAP);
-
-        return new NoisePreset[]{
-                orePreset(Blocks.oreCopper, 101, copper, 125.0f),
-                orePreset(Blocks.oreLead, 211, lead, 120.0f),
-                orePreset(Blocks.oreCoal, 307, coal, 110.0f),
-                orePreset(Blocks.oreTitanium, 401, titanium, 105.0f),
-                orePreset(Blocks.oreThorium, 503, thorium, 105.0f),
-                orePreset(Blocks.oreScrap, 353, scrap, 110.0f)
-        };
-    }
-
-    private static NoisePreset orePreset(
+    public static NoisePreset orePreset(
             Block block,
             int seedOffset,
-            Config.OreSettings settings,
+            float scale,
+            float treshold,
+            float octaves,
+            float falloff,
             float richnessScale
     ) {
         return new NoisePreset(
                 block,
                 seedOffset,
-                (float) settings.scale(),
-                (float) settings.threshold(),
-                (float) settings.octaves(),
-                (float) settings.falloff(),
+                scale,
+                treshold,
+                octaves,
+                falloff,
                 0.0f,
                 0.0f,
                 richnessScale,
@@ -112,7 +87,21 @@ final class Ores {
     // The main pass: one noise field per ore over the whole map
     // ---------------------------------------------------------------------
 
-    static void generateOreNoise(
+    public static void generateOres(GenerationContext context, NoisePreset[] presets) {
+        for (NoisePreset preset : presets) {
+            Ores.generateOreNoise(context.seed(), context.centers(), preset);
+        }
+
+        Ores.ensureEveryHexHasEveryOre(
+                context.seed(),
+                context.corectionRandom(),
+                context.centers(),
+                context.corrections(),
+                presets
+        );
+    }
+
+    private static void generateOreNoise(
             int seed,
             List<HexCenter> centers,
             NoisePreset preset
@@ -144,7 +133,7 @@ final class Ores {
     // Ore guarantees: tiny fallback only
     // ---------------------------------------------------------------------
 
-    static void ensureEveryHexHasEveryOre(
+    private static void ensureEveryHexHasEveryOre(
             int seed,
             Random random,
             List<HexCenter> centers,
@@ -342,7 +331,7 @@ final class Ores {
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private static boolean canCarryOreOverlay(Tile tile) {
-        return tile.floor() == Blocks.darksand
+        return tile.floor() == Config.planet.getFloor()
                 || tile.floor() == Blocks.darksandWater;
     }
 

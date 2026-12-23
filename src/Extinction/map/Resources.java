@@ -15,7 +15,7 @@ import java.util.PriorityQueue;
 import java.util.Random;
 import java.util.Set;
 
-final class Resources {
+public final class Resources {
 
     // The seed of the resources' noise: the map seed XOR this, folded to an int. Their random draws have a
     // generator of their own, made in generate().
@@ -37,38 +37,15 @@ final class Resources {
         int seed = foldSeed(mapSeed ^ RESOURCE_SEED_XOR);
         Random correctionRandom = new Random(mapSeed ^ 0x464149522d455649L);
         CorrectionCounter corrections = new CorrectionCounter();
-        NoisePreset[] orePresets = Ores.createOrePresets();
-
-        // Floors first, as bounded patches. Tar comes after water and grows only on plain floor, so it
-        // never overwrites a water tile; the ores come last and may lie on water.
-        Liquids.generateWaterPatches(
-                seed,
-                correctionRandom,
-                centers,
-                Config.waterSettings,
-                corrections
-        );
-        Liquids.generateTarPatches(seed, correctionRandom, centers, corrections);
-
-        // Ores afterward. Later presets may naturally overwrite earlier ones.
-        for (NoisePreset preset : orePresets) {
-            Ores.generateOreNoise(seed, centers, preset);
-        }
-
-        Ores.ensureEveryHexHasEveryOre(
-                seed,
-                correctionRandom,
-                centers,
-                corrections,
-                orePresets
-        );
-
+        GenerationContext context = new GenerationContext(seed, correctionRandom, corrections, centers);
+        Config.planet.generateResources(context);
         return summarizeWorld(corrections);
     }
 
     static String presetDescription() {
+        // TODO: bring back ore logging
         return "persistent editor-style ores: "
-                + Config.compactOreSettings()
+                + ""
                 + " + water patches: "
                 + Config.compactWaterSettings()
                 + " + bounded oil patches with 10% rare large patches"
@@ -309,7 +286,7 @@ final class Resources {
         }
     }
 
-    record NoisePreset(
+    public record NoisePreset(
             Block block,
             int seedOffset,
             float scale,
@@ -333,5 +310,8 @@ final class Resources {
         int waterGeneratedPatches;
         int tarGeneratedPatches;
         int oreFallbackRepairs;
+    }
+
+    public record GenerationContext(int seed, Random corectionRandom, CorrectionCounter corrections, List<HexCenter> centers) {
     }
 }

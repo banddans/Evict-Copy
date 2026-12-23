@@ -1,5 +1,6 @@
 package Extinction.planets;
 
+import Extinction.map.Resources.GenerationContext;
 import mindustry.type.Planet;
 import mindustry.world.Block;
 import mindustry.world.blocks.storage.CoreBlock.CoreBuild;
@@ -10,6 +11,7 @@ public abstract class PlanetConfig {
 
     public abstract Block getFloor();
     public abstract Block getWall();
+    public abstract void generateResources(GenerationContext context);
 
     public abstract Planet getPlanet();
 

@@ -3,7 +3,7 @@ package Extinction.map;
 
 import Extinction.Config;
 import Extinction.map.Resources.Candidate;
-import Extinction.map.Resources.CorrectionCounter;
+import Extinction.map.Resources.GenerationContext;
 import Extinction.map.Resources.HexCenter;
 import Extinction.map.Resources.NoisePreset;
 import Extinction.map.Resources.TilePoint;
@@ -14,12 +14,11 @@ import mindustry.world.Block;
 import mindustry.world.Tile;
 
 import java.util.HashSet;
-import java.util.List;
 import java.util.PriorityQueue;
 import java.util.Random;
 import java.util.Set;
 
-final class Liquids {
+public final class Liquids {
 
     private static final int LIQUID_MAX_RADIUS = 31;
     private static final int LIQUID_MAX_RADIUS_SQUARED =
@@ -67,14 +66,11 @@ final class Liquids {
     // Water and tar patches
     // ---------------------------------------------------------------------
 
-    static void generateWaterPatches(
-            int seed,
-            Random random,
-            List<HexCenter> centers,
-            Config.WaterSettings water,
-            CorrectionCounter corrections
+    public static void generateWaterPatches(
+            GenerationContext context,
+            Config.WaterSettings water
     ) {
-        if (centers.isEmpty()) {
+        if (context.centers().isEmpty()) {
             return;
         }
 
@@ -83,15 +79,15 @@ final class Liquids {
          * Decimal values use a fractional extra try: 4.3 means 4 guaranteed
          * tries and a 30% chance for one more in that hex.
          */
-        for (HexCenter center : centers) {
+        for (HexCenter center : context.centers()) {
             int patchAttempts = waterPatchAttemptsForHex(
-                    random,
+                    context.corectionRandom(),
                     water.patchAttemptsPerHex()
             );
 
             for (int patch = 0; patch < patchAttempts; patch++) {
                 TilePoint start = bestLiquidPatchStart(
-                        seed,
+                        context.seed(),
                         center,
                         WATER_PRESET
                 );
@@ -100,9 +96,9 @@ final class Liquids {
                     continue;
                 }
 
-                int targetSize = chooseWaterPatchSize(random, water);
+                int targetSize = chooseWaterPatchSize(context.corectionRandom(), water);
                 int placed = growFloorPatch(
-                        seed,
+                        context.seed(),
                         WATER_PRESET,
                         center,
                         start,
@@ -112,7 +108,7 @@ final class Liquids {
                 );
 
                 if (placed > 0) {
-                    corrections.waterGeneratedPatches++;
+                    context.corrections().waterGeneratedPatches++;
                 }
             }
         }
@@ -152,29 +148,26 @@ final class Liquids {
         );
     }
 
-    static void generateTarPatches(
-            int seed,
-            Random random,
-            List<HexCenter> centers,
-            CorrectionCounter corrections
+    public static void generateTarPatches(
+            GenerationContext context
     ) {
-        for (HexCenter center : centers) {
-            if (random.nextDouble() >= TAR_PATCH_CHANCE_PER_HEX) {
+        for (HexCenter center : context.centers()) {
+            if (context.corectionRandom().nextDouble() >= TAR_PATCH_CHANCE_PER_HEX) {
                 continue;
             }
 
-            TilePoint start = bestLiquidPatchStart(seed, center, TAR_PRESET);
+            TilePoint start = bestLiquidPatchStart(context.seed(), center, TAR_PRESET);
 
             if (start == null) {
                 continue;
             }
 
             int targetSize = chooseTarPatchSize(
-                    random
+                    context.corectionRandom()
             );
 
             int placed = growFloorPatch(
-                    seed,
+                    context.seed(),
                     TAR_PRESET,
                     center,
                     start,
@@ -184,7 +177,7 @@ final class Liquids {
             );
 
             if (placed > 0) {
-                corrections.tarGeneratedPatches++;
+                context.corrections().tarGeneratedPatches++;
             }
         }
     }

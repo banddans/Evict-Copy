@@ -1,5 +1,8 @@
 package Extinction.planets;
 
+import Extinction.map.Ores;
+import Extinction.map.Resources.GenerationContext;
+import Extinction.map.Resources.NoisePreset;
 import mindustry.content.Blocks;
 import mindustry.content.Items;
 import mindustry.content.Planets;
@@ -8,12 +11,15 @@ import mindustry.world.Block;
 import mindustry.world.blocks.storage.CoreBlock.CoreBuild;
 
 public final class Erekir extends PlanetConfig {
-    public Erekir() {
-        super();
-    }
-
     @Override public Block getFloor() { return Blocks.crystallineStone; }
     @Override public Block getWall() { return Blocks.crystallineStoneWall; }
+    @Override public void generateResources(GenerationContext context) {
+        Ores.generateOres(context, new NoisePreset[]{
+                Ores.orePreset(Blocks.oreBeryllium, 601, 55f, 0.72f, 3.5f, 0.6f, 100.0f),
+                Ores.orePreset(Blocks.oreTungsten, 709, 40f, 0.7f, 5f, 0.6f, 100.0f),
+                Ores.orePreset(Blocks.oreCrystalThorium, 811, 55f, 0.75f, 3.5f, 0.6f, 100.0f)
+        });
+    }
 
     @Override public Planet getPlanet() { return Planets.erekir; }
 
