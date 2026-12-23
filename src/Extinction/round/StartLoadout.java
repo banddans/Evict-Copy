@@ -11,27 +11,24 @@ import mindustry.game.Schematics;
 import mindustry.game.Team;
 import mindustry.world.Tile;
 import mindustry.world.blocks.storage.CoreBlock.CoreBuild;
-import Extinction.planets.ExtinctionPlanet;
+import Extinction.planets.PlanetConfig;
 import Extinction.round.CoreCapture.CoreMarkerFloor;
 
 // The schematic is embedded as Base64, so the plugin stays one jar. It is 15x15 with one Nucleus in its
 // middle, at local 7,7; rotations and block configurations are kept.
 public final class StartLoadout {
-    private static final Schematic START_SCHEMATIC =
-            Schematics.readBase64(ExtinctionPlanet.planet.getStartSchematic());
+    private static final Schematic START_SCHEMATIC = Schematics.readBase64(Extinction.Config.planet.getStartSchematic());
 
     private StartLoadout() {
     }
 
     public static void place(int coreX, int coreY, Team team) {
         Stile schematicCore = START_SCHEMATIC.tiles.find(
-                stile -> stile.block instanceof mindustry.world.blocks.storage.CoreBlock
-        );
+                stile -> stile.block instanceof mindustry.world.blocks.storage.CoreBlock);
 
         if (schematicCore == null) {
             throw new IllegalStateException(
-                    "Embedded Evict start schematic does not contain a core."
-            );
+                    "Embedded Evict start schematic does not contain a core.");
         }
 
         int offsetX = coreX - schematicCore.x;
@@ -50,8 +47,7 @@ public final class StartLoadout {
         for (Stile stile : sortedTiles) {
             Tile tile = Vars.world.tile(
                     stile.x + offsetX,
-                    stile.y + offsetY
-            );
+                    stile.y + offsetY);
 
             if (tile == null) {
                 throw new IllegalStateException(
@@ -59,8 +55,7 @@ public final class StartLoadout {
                                 + (stile.x + offsetX)
                                 + ","
                                 + (stile.y + offsetY)
-                                + "."
-                );
+                                + ".");
             }
 
             tile.setNet(stile.block, team, stile.rotation);
@@ -72,14 +67,11 @@ public final class StartLoadout {
 
         Tile coreTile = Vars.world.tile(coreX, coreY);
 
-        if (
-                coreTile == null
-                        || !(coreTile.build instanceof CoreBuild core)
-        ) {
+        if (coreTile == null
+                || !(coreTile.build instanceof CoreBuild core)) {
             throw new IllegalStateException(
                     "Start schematic did not place a Nucleus at "
-                            + coreX + "," + coreY + "."
-            );
+                            + coreX + "," + coreY + ".");
         }
 
         fillStartingItems(core);
@@ -88,12 +80,11 @@ public final class StartLoadout {
                 "[EvictMapGenerator] Placed 15x15 start schematic and starting resources for team #@ at @,@.",
                 team.id,
                 coreX,
-                coreY
-        );
+                coreY);
     }
 
     private static void fillStartingItems(CoreBuild core) {
         core.items.clear();
-        ExtinctionPlanet.planet.fillStartingItems(core);
+        Extinction.Config.planet.fillStartingItems(core);
     }
 }

@@ -5,10 +5,8 @@ import mindustry.type.Planet;
 import mindustry.world.Block;
 import mindustry.world.blocks.storage.CoreBlock.CoreBuild;
 
-public abstract class ExtinctionPlanet {
-    public static ExtinctionPlanet planet = new Erekir();
-
-    public ExtinctionPlanet() {
+public abstract class PlanetConfig {
+    public PlanetConfig() {
     }
 
     public abstract Block getFloor();

@@ -2,7 +2,7 @@
 package Extinction.round;
 
 import Extinction.matches.MatchMode;
-import Extinction.planets.ExtinctionPlanet;
+import Extinction.planets.PlanetConfig;
 import arc.struct.ObjectMap;
 import arc.util.Log;
 import mindustry.Vars;
@@ -21,6 +21,7 @@ import mindustry.world.blocks.defense.turrets.ItemTurret;
 import mindustry.world.blocks.defense.turrets.LiquidTurret;
 import mindustry.world.blocks.defense.turrets.PowerTurret;
 
+import java.io.ObjectInputFilter.Config;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -52,7 +53,7 @@ public final class Rules {
 
     private static void applyStateRules() {
         // apply default planet rules
-        ExtinctionPlanet.planet.getPlanet().applyRules(Vars.state.rules);
+        Extinction.Config.planet.getPlanet().applyRules(Vars.state.rules);
 
         // -Dgod-mode=true gives every team cheats and infinite resources, for development.
         boolean isGodMode = System.getProperty("god-mode", "false").equals("true");

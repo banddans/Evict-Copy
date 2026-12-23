@@ -7,7 +7,7 @@ import mindustry.type.Planet;
 import mindustry.world.Block;
 import mindustry.world.blocks.storage.CoreBlock.CoreBuild;
 
-public final class Erekir extends ExtinctionPlanet {
+public final class Erekir extends PlanetConfig {
     public Erekir() {
         super();
     }

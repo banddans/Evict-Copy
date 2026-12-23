@@ -3,6 +3,8 @@ package Extinction;
 
 import Extinction.shared.PropertiesFile;
 import Extinction.shared.PluginLog;
+import Extinction.planets.Erekir;
+import Extinction.planets.PlanetConfig;
 import Extinction.round.Attrition;
 
 import arc.util.Log;
@@ -71,6 +73,8 @@ public final class Config {
     // Extinction terrain changes per tick: loaded and saved for the file, read by nothing (see GAMEPLAY.md).
     public static int extinctionTerrainChangesPerTick = 120;
 
+    public static PlanetConfig planet = new Erekir();
+    
     // The strict half: walls, water, ores, the chat mirror's channels, and two values nothing reads.
     // loadStrict() reads it in one go and stops at the first bad value; saveStrict() writes it, and only it.
     // Two halves: one write for all keys would change the file after a bad value (docs/GAMEPLAY.md, "Properties-only settings").

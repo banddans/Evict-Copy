@@ -3,7 +3,7 @@ package Extinction.map;
 
 import Extinction.map.Layout.Cell;
 import Extinction.map.Layout.Point;
-import Extinction.planets.ExtinctionPlanet;
+import Extinction.planets.PlanetConfig;
 import Extinction.round.CoreCapture.CoreMarkerFloor;
 import Extinction.round.Teams;
 import Extinction.round.Hexes.HexSlot;
@@ -184,8 +184,8 @@ public final class MapGenerator {
             for (int x = 0; x < width; x++) {
                 Tile tile = Vars.world.tile(x, y);
                 
-                Tile.setFloor(tile, ExtinctionPlanet.planet.getFloor(), Blocks.air);
-                tile.setBlock(walls[y][x] ? ExtinctionPlanet.planet.getWall() : Blocks.air);
+                Tile.setFloor(tile, Extinction.Config.planet.getFloor(), Blocks.air);
+                tile.setBlock(walls[y][x] ? Extinction.Config.planet.getWall() : Blocks.air);
             }
         }
     }
@@ -302,7 +302,7 @@ public final class MapGenerator {
             }
 
             CoreMarkerFloor.place(center.x(), center.y());
-            tile.setBlock(ExtinctionPlanet.planet.getFallenCore(), Teams.FALLEN_TEAM);
+            tile.setBlock(Extinction.Config.planet.getFallenCore(), Teams.FALLEN_TEAM);
         }
     }
 
