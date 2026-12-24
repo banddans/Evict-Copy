@@ -35,9 +35,9 @@ public final class Resources {
             List<HexCenter> centers
     ) {
         int seed = foldSeed(mapSeed ^ RESOURCE_SEED_XOR);
-        Random correctionRandom = new Random(mapSeed ^ 0x464149522d455649L);
+        Random random = new Random(mapSeed ^ 0x464149522d455649L);
         CorrectionCounter corrections = new CorrectionCounter();
-        GenerationContext context = new GenerationContext(seed, correctionRandom, corrections, centers);
+        GenerationContext context = new GenerationContext(seed, random, corrections, centers);
         Config.planet.generateResources(context);
         return summarizeWorld(corrections);
     }
@@ -312,6 +312,6 @@ public final class Resources {
         int oreFallbackRepairs;
     }
 
-    public record GenerationContext(int seed, Random corectionRandom, CorrectionCounter corrections, List<HexCenter> centers) {
+    public record GenerationContext(int seed, Random random, CorrectionCounter corrections, List<HexCenter> centers) {
     }
 }

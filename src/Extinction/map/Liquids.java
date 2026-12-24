@@ -81,7 +81,7 @@ public final class Liquids {
          */
         for (HexCenter center : context.centers()) {
             int patchAttempts = waterPatchAttemptsForHex(
-                    context.corectionRandom(),
+                    context.random(),
                     water.patchAttemptsPerHex()
             );
 
@@ -96,7 +96,7 @@ public final class Liquids {
                     continue;
                 }
 
-                int targetSize = chooseWaterPatchSize(context.corectionRandom(), water);
+                int targetSize = chooseWaterPatchSize(context.random(), water);
                 int placed = growFloorPatch(
                         context.seed(),
                         WATER_PRESET,
@@ -152,7 +152,7 @@ public final class Liquids {
             GenerationContext context
     ) {
         for (HexCenter center : context.centers()) {
-            if (context.corectionRandom().nextDouble() >= TAR_PATCH_CHANCE_PER_HEX) {
+            if (context.random().nextDouble() >= TAR_PATCH_CHANCE_PER_HEX) {
                 continue;
             }
 
@@ -163,7 +163,7 @@ public final class Liquids {
             }
 
             int targetSize = chooseTarPatchSize(
-                    context.corectionRandom()
+                    context.random()
             );
 
             int placed = growFloorPatch(

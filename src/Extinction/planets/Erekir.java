@@ -1,6 +1,7 @@
 package Extinction.planets;
 
 import Extinction.map.Ores;
+import Extinction.map.Vents;
 import Extinction.map.Resources.GenerationContext;
 import Extinction.map.Resources.NoisePreset;
 import mindustry.content.Blocks;
@@ -14,6 +15,7 @@ public final class Erekir extends PlanetConfig {
     @Override public Block getFloor() { return Blocks.crystallineStone; }
     @Override public Block getWall() { return Blocks.crystallineStoneWall; }
     @Override public void generateResources(GenerationContext context) {
+        Vents.generateVents(context, 6, 7);
         Ores.generateOres(context, new NoisePreset[]{
                 Ores.orePreset(Blocks.oreBeryllium, 601, 45f, 0.74f, 3.5f, 0.6f, 100.0f),
                 Ores.orePreset(Blocks.oreTungsten, 709, 35f, 0.7f, 5f, 0.6f, 100.0f),

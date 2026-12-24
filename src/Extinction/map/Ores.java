@@ -94,7 +94,7 @@ public final class Ores {
 
         Ores.ensureEveryHexHasEveryOre(
                 context.seed(),
-                context.corectionRandom(),
+                context.random(),
                 context.centers(),
                 context.corrections(),
                 presets
