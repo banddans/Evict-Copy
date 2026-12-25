@@ -19,7 +19,11 @@ public final class Erekir extends PlanetConfig {
         Ores.generateOres(context, new NoisePreset[]{
                 Ores.orePreset(Blocks.oreBeryllium, 601, 45f, 0.74f, 3.5f, 0.6f, 100.0f),
                 Ores.orePreset(Blocks.oreTungsten, 709, 35f, 0.7f, 5f, 0.6f, 100.0f),
-                Ores.orePreset(Blocks.oreCrystalThorium, 811, 40f, 0.75f, 3.5f, 0.6f, 100.0f)
+                Ores.orePreset(Blocks.oreCrystalThorium, 811, 40f, 0.75f, 3.5f, 0.6f, 100.0f),
+                Ores.orePreset(Blocks.wallOreThorium, 811, 40f, 0.72f, 3.5f, 0.6f, 100.0f),
+                Ores.orePreset(Blocks.wallOreTungsten, 709, 35f, 0.67f, 5f, 0.6f, 100.0f),
+                Ores.orePreset(Blocks.wallOreGraphite, 312, 35f, 0.65f, 5f, 0.6f, 100.0f),
+                Ores.orePreset(Blocks.wallOreBeryllium, 601, 45f, 0.65f, 3.5f, 0.6f, 100.0f),
         });
     }
 

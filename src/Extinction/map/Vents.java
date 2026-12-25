@@ -7,7 +7,6 @@ import Extinction.map.Resources.GenerationContext;
 import Extinction.map.Resources.HexCenter;
 import arc.math.geom.Geometry;
 import arc.math.geom.Point2;
-import arc.math.geom.Rect;
 import arc.util.Log;
 import mindustry.Vars;
 import mindustry.content.Blocks;

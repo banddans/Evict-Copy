@@ -9,11 +9,12 @@ import Extinction.map.Resources.HexCenter;
 import Extinction.map.Resources.NoisePreset;
 import Extinction.map.Resources.TilePoint;
 import Extinction.round.Hexes;
-
+import arc.util.Log;
 import mindustry.Vars;
 import mindustry.content.Blocks;
 import mindustry.world.Block;
 import mindustry.world.Tile;
+import mindustry.world.blocks.environment.OreBlock;
 
 import java.util.HashSet;
 import java.util.List;
@@ -113,17 +114,43 @@ public final class Ores {
             for (int x = 0; x < width; x++) {
                 Tile tile = Vars.world.tile(x, y);
 
+                if (tile == null ) { continue; }
+
+                // floor ores
                 if (
-                        tile == null
-                                || tile.block() != Blocks.air
-                                || !canCarryOreOverlay(tile)
-                                || !insideOreMask(x, y, centers)
+                    preset.block() instanceof OreBlock ore && !ore.wallOre
+                    && canCarryOreOverlay(tile)
+                    && insideOreMask(x, y, centers)
+                    && tile.block() == Blocks.air
                 ) {
-                    continue;
+                    if (Resources.passesThreshold(seed, preset, x, y)) {
+                        tile.setOverlay(preset.block());
+                    }
                 }
 
-                if (Resources.passesThreshold(seed, preset, x, y)) {
-                    tile.setOverlay(preset.block());
+                // wall ores
+                if (
+                    preset.block() instanceof OreBlock ore && ore.wallOre
+                    && tile.block() == Config.planet.getWall()
+                ) {
+                    if (Resources.passesThreshold(seed, preset, x, y)) {
+                        boolean hasAirSides = false;
+
+                        for (int xOffset = -1; xOffset <= 1; xOffset ++) {
+                            for (int yOffset = -1; yOffset <= 1; yOffset ++) {
+                                if (xOffset == 0 && yOffset == 0) { continue; } // no direction
+                                if (!(xOffset == 0 || yOffset == 0)) { continue; } // diagonals
+                                Tile side = Vars.world.tile(x + xOffset, y + yOffset);
+                                if (side != null && side.block() == Blocks.air) {
+                                    hasAirSides = true;
+                                }
+                            }
+                        }
+
+                        if (hasAirSides) {
+                        tile.setOverlay(preset.block());
+                        }
+                    }
                 }
             }
         }
@@ -142,6 +169,8 @@ public final class Ores {
     ) {
         for (HexCenter center : centers) {
             for (NoisePreset preset : orePresets) {
+                if (preset.block() == null) { continue; }
+
                 int existingTiles = countOreTiles(center, preset.block());
 
                 if (existingTiles >= MIN_ORE_TILES_PER_HEX) {
@@ -322,6 +351,7 @@ public final class Ores {
             int y,
             List<HexCenter> centers
     ) {
+        // TODO: generalize masks between liquids and ores
         int closestDistanceSquared =
                 closestCenterDistanceSquared(x, y, centers);
 
