@@ -9,18 +9,22 @@ import Extinction.map.Resources.HexCenter;
 import Extinction.map.Resources.NoisePreset;
 import Extinction.map.Resources.TilePoint;
 import Extinction.round.Hexes;
+import arc.util.Log;
 import mindustry.Vars;
 import mindustry.content.Blocks;
 import mindustry.world.Block;
 import mindustry.world.Tile;
+import mindustry.world.blocks.defense.Wall;
 import mindustry.world.blocks.environment.Floor;
 import mindustry.world.blocks.environment.OreBlock;
+import mindustry.world.blocks.environment.StaticWall;
 
 import java.util.HashSet;
 import java.util.List;
 import java.util.PriorityQueue;
 import java.util.Random;
 import java.util.Set;
+import java.util.function.BooleanSupplier;
 
 public final class Ores {
 
@@ -110,11 +114,18 @@ public final class Ores {
         int width = Vars.world.width();
         int height = Vars.world.height();
 
-        for (int y = 0; y < height; y++) {
-            for (int x = 0; x < width; x++) {
+        for (int yLoop = 0; yLoop < height; yLoop++) {
+            for (int xLoop = 0; xLoop < width; xLoop++) {
+                // java lambda functions dislike for loop indexes
+                int x = xLoop;
+                int y = yLoop;
+
                 Tile tile = Vars.world.tile(x, y);
 
                 if (tile == null ) { continue; }
+                BooleanSupplier passes = () -> {
+                    return Resources.passesThreshold(seed, preset, x, y);
+                };
 
                 // floor ores
                 if (
@@ -123,7 +134,7 @@ public final class Ores {
                     && insideOreMask(x, y, centers)
                     && tile.floor() == Config.planet.getFloor()
                 ) {
-                    if (Resources.passesThreshold(seed, preset, x, y)) {
+                    if (passes.getAsBoolean()) {
                         tile.setOverlay(preset.block());
                     }
                 }
@@ -133,7 +144,7 @@ public final class Ores {
                     preset.block() instanceof OreBlock ore && ore.wallOre
                     && tile.block() == Config.planet.getWall()
                 ) {
-                    if (Resources.passesThreshold(seed, preset, x, y)) {
+                    if (passes.getAsBoolean()) {
                         boolean hasAirSides = false;
 
                         for (int xOffset = -1; xOffset <= 1; xOffset ++) {
@@ -159,10 +170,20 @@ public final class Ores {
                     && insideOreMask(x, y, centers)
                     && tile.block() == Blocks.air
                 ) {
-                    if (Resources.passesThreshold(seed, preset, x, y)) {
+                    if (passes.getAsBoolean()) {
                         tile.setFloor(floor);
                     }
                 }
+
+                // walls
+                if(preset.block() instanceof StaticWall wall
+                    && tile.block() == Blocks.air
+                ) {
+                    if (passes.getAsBoolean()) {
+                        tile.setBlock(wall);
+                    }
+                }
+
             }
         }
     }

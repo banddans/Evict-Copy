@@ -33,13 +33,31 @@ public final class Vents {
 
                 // TODO: core alignment is a mess
                 int offset = 2;
+                // make sure we are inside the hex
                 if (Resources.squaredDistance(center.x() + offset, center.y() + offset, bottomLeftX + VENT_SIZE,
-                        bottomLeftY + VENT_SIZE) < VENT_MAX_RADIUS_SQUARED) {
-                    if (Resources.squaredDistance(center.x() + offset, center.y() + offset, bottomLeftX + VENT_SIZE, bottomLeftY + VENT_SIZE) > VENT_SAFE_RADIUS_SQUARED) {
-                        possibillities.add(bottomLeft);
-                        listPositions.put(bottomLeft, possibillities.size() - 1);
+                        bottomLeftY + VENT_SIZE) >= VENT_MAX_RADIUS_SQUARED) {
+                    return;
+                }
+                // make sure we stay away from core
+                if (Resources.squaredDistance(center.x() + offset, center.y() + offset, bottomLeftX + VENT_SIZE,
+                        bottomLeftY + VENT_SIZE) <= VENT_SAFE_RADIUS_SQUARED) {
+                    return;
+                }
+                // TODO: this is a bit performance heavy i guess, there is probably a smarter way
+                for (int ventX = 0; ventX < VENT_SIZE; ventX++) {
+                    for (int ventY = 0; ventY < VENT_SIZE; ventY++) {
+                        Point2 position = bottomLeft.cpy();
+                        position.add(new Point2(ventX, ventY));
+                        Tile tile = Vars.world.tile(position.x, position.y);
+                        if (!tile.block().isAir()) { return; } // make sure we staw away from walls
+                        if (tile.floor().isLiquid) { return; } // make sure we stay away from liquid puddles
                     }
                 }
+
+
+                possibillities.add(bottomLeft);
+                listPositions.put(bottomLeft, possibillities.size() - 1);
+
             });
 
             // O(1) removal by swapping last element and this vent position then removing it
@@ -62,7 +80,7 @@ public final class Vents {
 
                 if (possibillities.size() == 0) {
                     Log.warn("Can't fit more vents into the hex");
-                    return;
+                    continue;
                 }
                 Point2 bottomLeft = possibillities.get(context.random().nextInt(possibillities.size()));
 
