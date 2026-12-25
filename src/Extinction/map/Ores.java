@@ -13,6 +13,7 @@ import mindustry.Vars;
 import mindustry.content.Blocks;
 import mindustry.world.Block;
 import mindustry.world.Tile;
+import mindustry.world.blocks.environment.Floor;
 import mindustry.world.blocks.environment.OreBlock;
 
 import java.util.HashSet;
@@ -120,7 +121,7 @@ public final class Ores {
                     preset.block() instanceof OreBlock ore && !ore.wallOre
                     && canCarryOreOverlay(tile)
                     && insideOreMask(x, y, centers)
-                    && tile.block() == Blocks.air
+                    && tile.floor() == Config.planet.getFloor()
                 ) {
                     if (Resources.passesThreshold(seed, preset, x, y)) {
                         tile.setOverlay(preset.block());
@@ -151,6 +152,17 @@ public final class Ores {
                         }
                     }
                 }
+
+                // liquids
+                if(preset.block() instanceof Floor floor
+                    && floor.isLiquid 
+                    && insideOreMask(x, y, centers)
+                    && tile.block() == Blocks.air
+                ) {
+                    if (Resources.passesThreshold(seed, preset, x, y)) {
+                        tile.setFloor(floor);
+                    }
+                }
             }
         }
     }
@@ -168,7 +180,7 @@ public final class Ores {
     ) {
         for (HexCenter center : centers) {
             for (NoisePreset preset : orePresets) {
-                if (preset.block() instanceof OreBlock ore && ore.wallOre) { continue; }
+                if (!(preset.block() instanceof OreBlock ore && !ore.wallOre)) { continue; }
 
                 int existingTiles = countOreTiles(center, preset.block());
 
