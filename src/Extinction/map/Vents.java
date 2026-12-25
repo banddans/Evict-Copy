@@ -10,6 +10,7 @@ import arc.math.geom.Point2;
 import arc.util.Log;
 import mindustry.Vars;
 import mindustry.content.Blocks;
+import mindustry.world.Block;
 import mindustry.world.Tile;
 
 public final class Vents {
@@ -21,7 +22,7 @@ public final class Vents {
 
     private static final int VENT_SIZE = 3;
 
-    public static void generateVents(GenerationContext context, int minVents, int maxVents) {
+    public static void generateVents(GenerationContext context, int minVents, int maxVents, Block ventBlock) {
         for (HexCenter center : context.centers()) {
             Map<Point2, Integer> listPositions = new HashMap<>();
             List<Point2> possibillities = new ArrayList<>();
@@ -69,7 +70,7 @@ public final class Vents {
                     for (int ventY = 0; ventY < VENT_SIZE; ventY++) {
                         Point2 position = bottomLeft.cpy();
                         position.add(new Point2(ventX, ventY));
-                        Tile.setFloor(Vars.world.tile(position.x, position.y), Blocks.crystallineVent, Blocks.air);
+                        Tile.setFloor(Vars.world.tile(position.x, position.y), ventBlock, Blocks.air);
                     }
                 }
 

@@ -12,10 +12,10 @@ import mindustry.world.Block;
 import mindustry.world.blocks.storage.CoreBlock.CoreBuild;
 
 public final class Erekir extends PlanetConfig {
-    @Override public Block getFloor() { return Blocks.crystallineStone; }
-    @Override public Block getWall() { return Blocks.crystallineStoneWall; }
+    @Override public Block getFloor() { return Blocks.yellowStone; }
+    @Override public Block getWall() { return Blocks.yellowStoneWall; }
     @Override public void generateResources(GenerationContext context) {
-        Vents.generateVents(context, 6, 7);
+        Vents.generateVents(context, 6, 7, Blocks.yellowStoneVent);
         Ores.generateOres(context, new NoisePreset[]{
                 Ores.orePreset(Blocks.oreBeryllium, 601, 45f, 0.74f, 3.5f, 0.6f, 100.0f),
                 Ores.orePreset(Blocks.oreTungsten, 709, 35f, 0.7f, 5f, 0.6f, 100.0f),
