@@ -168,7 +168,7 @@ public final class Ores {
     ) {
         for (HexCenter center : centers) {
             for (NoisePreset preset : orePresets) {
-                if (preset.block() == null) { continue; }
+                if (preset.block() instanceof OreBlock ore && ore.wallOre) { continue; }
 
                 int existingTiles = countOreTiles(center, preset.block());
 
